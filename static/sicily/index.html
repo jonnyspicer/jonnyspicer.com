@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>★シチリア★ SICILY 2027 ★ The Etna Expedition ★</title>
+<meta name="description" content="Ten friends, one volcano, many flamingos. Sicily, 20–27 Feb 2027.">
+<style>
+:root{--pink:#ff2e88;--yel:#ffe600;--cyan:#00e5ff;--lime:#7dff3a;--red:#ff3b1f;--navy:#0b1a6e;--purple:#7a1fff;--orange:#ff8a00}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Hiragino Kaku Gothic Pro","MS PGothic","Meiryo","Osaka",Verdana,Tahoma,sans-serif;font-size:12px;line-height:1.35;color:#111;
+background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ctext x='4' y='24' font-size='18' opacity='.13'%3E%F0%9F%A6%A9%3C/text%3E%3C/svg%3E")}
+a{color:#0033cc}
+a:hover{background:var(--yel);color:var(--red)}
+.wrap{max-width:1180px;margin:0 auto;padding:4px}
+/* ===== header ===== */
+.topbar{background:var(--navy);color:#fff;font-size:11px;display:flex;flex-wrap:wrap;gap:8px;padding:3px 6px;align-items:center}
+.topbar b{color:var(--yel)}
+.topbar .blink{animation:blink 1s steps(2) infinite;color:var(--lime)}
+@keyframes blink{50%{opacity:0}}
+header.hero{position:relative;border:4px double var(--red);background:linear-gradient(135deg,var(--yel) 0 25%,var(--pink) 25% 50%,var(--cyan) 50% 75%,var(--lime) 75%);padding:8px;overflow:hidden}
+.hero h1{margin:0;font-size:clamp(28px,6vw,64px);line-height:.95;font-weight:900;letter-spacing:-2px;color:#fff;
+text-shadow:3px 3px 0 var(--red),6px 6px 0 var(--navy),-2px -2px 0 #000;transform:rotate(-2deg);display:inline-block;background:var(--purple);padding:4px 12px;border:3px solid #000}
+.hero .jp{font-size:clamp(14px,2.4vw,24px);font-weight:900;background:#000;color:var(--yel);display:inline-block;padding:2px 8px;margin:6px 0;transform:rotate(1.5deg)}
+.hero .sub{font-weight:bold;font-size:14px;background:#fff;border:2px dashed var(--red);display:inline-block;padding:4px 8px}
+.burst{position:absolute;right:12px;top:10px;width:150px;height:150px;background:var(--red);color:var(--yel);font-weight:900;text-align:center;display:flex;align-items:center;justify-content:center;
+clip-path:polygon(50% 0,61% 18%,82% 7%,79% 30%,100% 32%,86% 50%,100% 68%,79% 70%,82% 93%,61% 82%,50% 100%,39% 82%,18% 93%,21% 70%,0 68%,14% 50%,0 32%,21% 30%,18% 7%,39% 18%);animation:spin 9s linear infinite;cursor:pointer;font-size:15px;line-height:1.05;user-select:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.burst span{display:block;animation:spin 9s linear infinite reverse}
+@media(max-width:700px){.burst{width:96px;height:96px;font-size:11px;top:auto;bottom:6px}}
+/* ===== ticker ===== */
+.ticker{background:#000;color:var(--lime);font-family:"Courier New",monospace;font-weight:bold;overflow:hidden;white-space:nowrap;border-top:2px solid var(--yel);border-bottom:2px solid var(--yel)}
+.ticker div{display:inline-block;padding:4px 0;animation:tick 45s linear infinite}
+.ticker:hover div{animation-play-state:paused}
+@keyframes tick{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
+/* ===== nav ===== */
+nav.tabs{display:flex;flex-wrap:wrap;gap:2px;margin:4px 0;background:repeating-linear-gradient(45deg,var(--yel) 0 8px,#000 8px 16px);padding:3px}
+nav.tabs a{flex:1 1 auto;text-align:center;text-decoration:none;font-weight:900;color:#fff;padding:6px 6px;border:2px outset #ccc;font-size:12px;min-width:90px}
+nav.tabs a:nth-child(6n+1){background:var(--red)}nav.tabs a:nth-child(6n+2){background:var(--purple)}nav.tabs a:nth-child(6n+3){background:#009944}
+nav.tabs a:nth-child(6n+4){background:var(--orange)}nav.tabs a:nth-child(6n+5){background:#0066ff}nav.tabs a:nth-child(6n){background:var(--pink)}
+nav.tabs a:hover{border-style:inset;background:var(--yel)!important;color:#000}
+nav.tabs a small{display:block;font-size:9px;font-weight:normal}
+/* ===== grid ===== */
+.grid{display:grid;grid-template-columns:200px 1fr 230px;gap:5px}
+@media(max-width:960px){.grid{grid-template-columns:1fr}}
+.box{border:2px solid #000;background:#fff;margin-bottom:5px;box-shadow:3px 3px 0 rgba(0,0,0,.85)}
+.box>h2,.box>h3{margin:0;padding:3px 6px;font-size:13px;color:#fff;background:linear-gradient(90deg,var(--navy),var(--purple));border-bottom:2px solid #000;display:flex;justify-content:space-between;align-items:center}
+.box>h2 .new,.new{background:var(--red);color:var(--yel);font-size:10px;padding:0 4px;animation:blink 1.2s steps(2) infinite;border:1px solid var(--yel)}
+.box .in{padding:6px}
+.box.red>h2,.box.red>h3{background:var(--red)}
+.box.grn>h2,.box.grn>h3{background:#009944}
+.box.org>h2,.box.org>h3{background:var(--orange)}
+.box.pnk>h2,.box.pnk>h3{background:var(--pink)}
+.box.cy>h2,.box.cy>h3{background:#0099bb}
+.box.ylw{background:#fffbd0}
+table{border-collapse:collapse;width:100%;font-size:11.5px}
+th,td{border:1px solid #888;padding:3px 4px;vertical-align:top;text-align:left}
+th{background:#ffe9f3}
+tr:nth-child(even) td{background:#f4fbff}
+.rank{display:inline-block;width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;text-align:center;font-weight:900;line-height:20px}
+.rank.g{background:#d4a000}.rank.s{background:#888}.rank.b{background:#a0522d}
+.stamp{display:inline-block;border:3px solid var(--red);color:var(--red);font-weight:900;padding:1px 6px;transform:rotate(-8deg);font-size:11px;background:#fff}
+.btn{display:inline-block;cursor:pointer;border:2px outset #ddd;background:linear-gradient(#fff,#ddd);padding:3px 8px;font-weight:bold;font-size:12px;font-family:inherit;color:#000}
+.btn:active{border-style:inset}
+.btn.hot{background:linear-gradient(var(--yel),var(--orange));color:#000}
+.btn.pk{background:linear-gradient(#ffd0e6,var(--pink));color:#fff}
+.sidenav a{display:block;text-decoration:none;padding:3px 4px;border-bottom:1px dotted #999;font-weight:bold}
+.sidenav a::before{content:"▶ ";color:var(--red)}
+.sidenav a:hover::before{content:"★ "}
+.big{font-size:22px;font-weight:900}
+.huge{font-size:34px;font-weight:900;color:var(--red);text-shadow:2px 2px 0 var(--yel)}
+.vertical{writing-mode:vertical-rl;font-weight:900;color:var(--purple);font-size:18px;float:right;margin-left:6px;letter-spacing:4px}
+/* ===== day tabs ===== */
+.days{display:flex;flex-wrap:wrap;gap:2px}
+.days button{flex:1 1 60px;font-family:inherit;font-weight:900;font-size:12px;border:2px solid #000;background:#eee;cursor:pointer;padding:5px 2px}
+.days button.on{background:var(--yel);transform:translateY(-3px);box-shadow:0 3px 0 var(--red)}
+.days button small{display:block;font-weight:normal;font-size:9px}
+.dayview{border:3px solid #000;border-top:none;padding:8px;min-height:140px;background:#fffdf0;position:relative}
+.dayview h4{margin:0 0 4px;font-size:16px}
+.dayview .when{position:absolute;right:8px;top:8px}
+.dayview ul{margin:4px 0;padding-left:18px}
+/* ===== birds ===== */
+.birdgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.bird{position:relative;border:3px solid #000;background:#000;cursor:pointer;overflow:hidden;aspect-ratio:1/1;transition:transform .15s}
+.bird:nth-child(3n){transform:rotate(1.5deg)}.bird:nth-child(4n){transform:rotate(-1.5deg)}
+.bird:hover{transform:scale(1.06) rotate(0);z-index:3;box-shadow:0 0 0 4px var(--yel),0 0 0 8px var(--red)}
+.bird img{width:100%;height:100%;object-fit:cover;display:block}
+.bird .lbl{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.78);color:#fff;font-weight:bold;padding:3px 4px;font-size:11px}
+.bird .chance{position:absolute;top:4px;left:4px;font-size:10px;font-weight:900;padding:1px 4px;border:1px solid #000}
+.bird.seen::after{content:"SEEN!!";position:absolute;top:30%;left:8%;font-size:26px;font-weight:900;color:var(--red);border:4px solid var(--red);padding:0 6px;transform:rotate(-18deg);background:rgba(255,255,255,.8)}
+.c-vl{background:var(--lime)}.c-g{background:var(--cyan)}.c-p{background:var(--yel)}.c-h{background:var(--orange)}.c-u{background:#ccc}
+.filters{margin:4px 0 6px;display:flex;flex-wrap:wrap;gap:3px;align-items:center}
+.filters .btn.on{background:var(--yel);border-style:inset}
+.meter{height:16px;border:2px solid #000;background:#fff;position:relative}
+.meter i{display:block;height:100%;background:repeating-linear-gradient(45deg,var(--pink) 0 6px,var(--red) 6px 12px);width:0;transition:width .4s}
+.meter b{position:absolute;inset:0;text-align:center;font-size:11px;line-height:12px}
+/* ===== modal ===== */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:50;padding:10px}
+.modal.on{display:flex}
+.modal .card{background:#fff;border:5px solid var(--yel);outline:4px solid var(--red);max-width:520px;width:100%;max-height:92vh;overflow:auto}
+.modal img{width:100%;display:block;max-height:52vh;object-fit:cover}
+.modal .body{padding:8px}
+.modal h4{margin:0;font-size:20px}
+/* ===== food ===== */
+.food{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:4px}
+.food label{border:2px dashed var(--orange);padding:4px;cursor:pointer;background:#fff7ec;display:block;font-size:11px}
+.food label:hover{background:var(--yel)}
+.food input{margin-right:3px}
+.food label.done{background:#d8ffd0;border-style:solid;border-color:#009944;text-decoration:line-through;opacity:.8}
+.food b{display:block;font-size:12px}
+/* ===== villa gallery ===== */
+.villa{display:grid;grid-template-columns:1.2fr 1fr;gap:6px}
+@media(max-width:700px){.villa{grid-template-columns:1fr}}
+.pill{display:inline-block;background:var(--navy);color:#fff;border-radius:10px;padding:1px 7px;margin:1px;font-size:10.5px}
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:4px}
+.rooms div{border:2px solid #000;padding:4px;text-align:center;cursor:pointer;background:#e9f6ff;font-size:11px;min-height:42px}
+.rooms div:hover{background:var(--yel)}
+.rooms div.full{background:var(--pink);color:#fff}
+/* ===== misc ===== */
+.marq{overflow:hidden;white-space:nowrap}
+.marq span{display:inline-block;animation:tick 18s linear infinite}
+.counter{font-family:"Courier New",monospace;background:#000;color:var(--lime);padding:2px 5px;letter-spacing:2px;font-weight:bold}
+.calc input{width:60px;font-weight:bold}
+.calc output{font-size:20px;font-weight:900;color:var(--red)}
+.faq details{border:1px solid #000;margin:3px 0;background:#fff}
+.faq summary{cursor:pointer;font-weight:bold;padding:3px 5px;background:#f0f0ff}
+.faq summary::before{content:"Q. ";color:var(--red)}
+.faq details p{margin:4px 6px}
+.floatbird{position:fixed;font-size:30px;pointer-events:none;z-index:40;animation:fly 6s linear forwards}
+@keyframes fly{from{transform:translateX(-60px) translateY(0)}50%{transform:translateX(50vw) translateY(-40px)}to{transform:translateX(105vw) translateY(10px)}}
+footer{background:#000;color:#ccc;font-size:10.5px;padding:8px;margin-top:6px;text-align:center}
+footer a{color:var(--cyan)}
+.tilt{transform:rotate(-1deg)}
+.hl{background:linear-gradient(transparent 55%,var(--yel) 55%)}
+.cols2{columns:2;column-gap:10px}
+@media(max-width:600px){.cols2{columns:1}}
+.kbd{border:1px solid #000;border-bottom-width:3px;padding:0 3px;font-family:monospace;background:#fff}
+</style>
+</head>
+<body>
+<div class="topbar wrap">
+  <span class="blink">●LIVE</span>
+  <span><b>出発まで</b> T-minus <span class="counter" id="cd">…</span></span>
+  <span>|</span><span>📍 Mascali, Mount Etna, Sicily</span>
+  <span>|</span><span>👥 10 travellers</span>
+  <span>|</span><span>🌋 Etna status: <b id="etna">probably fine</b></span>
+  <span>|</span><span>visitor no. <span class="counter" id="hits">000000</span></span>
+</div>
+
+<div class="wrap">
+<header class="hero">
+  <div class="jp">★ シチリア島 大冒険 2027 ★ 火山・鳥・カンノーリ ★</div><br>
+  <h1>SICILY!!<br>ETNA!!<br>BIRDS!!</h1><br>
+  <div class="sub">🗓 Sat 20 → Sat 27 Feb 2027 · ✈ London → Catania · 🏡 Bellavista Etna · ≈ £430 per person all in</div>
+  <div class="burst" id="burst" title="click me"><span>CLICK<br>FOR A<br>FLAMINGO<br>!!!</span></div>
+</header>
+
+<div class="ticker"><div>
+  ★★★ BREAKING: 10 people, 1 volcano, approximately 4,000 arancini ★★★ easyJet LGW→CTA from £62 return!!! ★★★ Bellavista Etna: 6 bedrooms · pool · JACUZZI ★★★ Flamingo alert at Vendicari ★★★ Granita for breakfast is not optional ★★★ Remember: ZTL cameras will fine you in Catania, Taormina and Ortigia ★★★ Book cars with a big-name firm in the terminal ★★★ The Sicilian Rock Partridge is real and hiding from you ★★★
+</div></div>
+
+<nav class="tabs">
+  <a href="#flights">✈ FLIGHTS<small>フライト</small></a>
+  <a href="#villa">🏡 VILLA<small>ヴィラ</small></a>
+  <a href="#cars">🚗 CARS<small>レンタカー</small></a>
+  <a href="#plan">🗺 ITINERARY<small>日程</small></a>
+  <a href="#birds">🦩 BIRDS<small>野鳥</small></a>
+  <a href="#food">🍝 FOOD<small>グルメ</small></a>
+  <a href="#money">💷 MONEY<small>予算</small></a>
+  <a href="#faq">❓ FAQ<small>よくある質問</small></a>
+</nav>
+
+<div class="grid">
+<!-- ================= LEFT ================= -->
+<aside>
+  <div class="box red"><h3>MENU メニュー <span class="new">NEW</span></h3>
+    <div class="in sidenav">
+      <a href="#flights">Flights</a><a href="#villa">The villa</a><a href="#cars">Car hire</a><a href="#plan">Day by day</a>
+      <a href="#birds">Bird checklist</a><a href="#food">Eat everything</a><a href="#money">What it costs</a><a href="#faq">Practical stuff</a>
+    </div>
+  </div>
+
+  <div class="box ylw"><h3>TODAY'S BIRD 今日の鳥</h3>
+    <div class="in" id="todaybird" style="text-align:center;cursor:pointer"></div>
+  </div>
+
+  <div class="box org"><h3>WEATHER 天気 (typical)</h3>
+    <div class="in">
+      <table>
+        <tr><th>Where</th><th>Day</th><th>Night</th></tr>
+        <tr><td>Coast</td><td>☀ 15°C</td><td>8°C</td></tr>
+        <tr><td>Villa (Mascali)</td><td>⛅ 14°C</td><td>7°C</td></tr>
+        <tr><td>Etna summit</td><td>❄ −5°C</td><td>brr</td></tr>
+      </table>
+      <p style="margin:4px 0 0">Pack: layers, a proper waterproof, hiking boots, a hat and gloves for the summit day, and a swimsuit for the jacuzzi.</p>
+    </div>
+  </div>
+
+  <div class="box pnk"><h3>PACKING 持ち物</h3>
+    <div class="in" id="packing"></div>
+  </div>
+
+  <div class="box"><h3>POLL 投票</h3>
+    <div class="in">
+      <b>Most excited about?</b>
+      <div id="poll"></div>
+      <small>(Votes are saved in your browser only. Democracy is hard.)</small>
+    </div>
+  </div>
+</aside>
+
+<!-- ================= MIDDLE ================= -->
+<main>
+
+<section class="box" id="flights"><h2>✈ FLIGHTS フライト情報 <span class="new">BOOK SOON</span></h2>
+  <div class="in">
+    <p><span class="stamp">RECOMMENDED</span> <b class="hl">easyJet Gatwick → Catania, direct, £62 return per person.</b> Google Flights reckoned fares were about £108 below usual for these dates on 20 Dec 2026, so book soon and together.</p>
+    <table>
+      <tr><th>#</th><th>Airline</th><th>Out: Sat 20 Feb</th><th>Time</th><th>Return pp</th><th>Notes</th></tr>
+      <tr><td><span class="rank g">1</span></td><td><b>easyJet</b> LGW–CTA</td><td>14:35 → 18:45</td><td>3h10 direct</td><td><b>£62</b></td><td>Small under-seat bag only</td></tr>
+      <tr><td><span class="rank s">2</span></td><td><b>Ryanair</b> STN–CTA</td><td>13:50 → 18:00</td><td>3h10 direct</td><td><b>£63</b></td><td>Good for north and east London</td></tr>
+      <tr><td><span class="rank b">3</span></td><td><b>ITA</b> LHR–CTA via Rome</td><td>16:30 → 23:15</td><td>5h45, 1 stop</td><td><b>£137</b></td><td>Bigger bag allowance</td></tr>
+    </table>
+    <p>🧳 With a shared hold bag or a cabin-bag upgrade, budget about £100–140 return. Check the return flight time on Sat 27 when booking. <a href="https://www.google.com/travel/flights?q=Flights%20to%20CTA%20from%20LON%20on%202027-02-20%20through%202027-02-27" target="_blank" rel="noopener">→ Google Flights</a></p>
+  </div>
+</section>
+
+<section class="box grn" id="villa"><h2>🏡 THE VILLA ヴィラ・ベッラヴィスタ <span class="new">CHOSEN!!</span></h2>
+  <div class="in">
+    <div class="villa">
+      <div>
+        <div class="big">Bellavista Etna</div>
+        <div>320 m² villa · pool + jacuzzi · Mascali, on Etna's sunny north-east slopes, 10 min from the sea</div>
+        <div style="margin:4px 0">
+          <span class="pill">6 bedrooms</span><span class="pill">9 beds</span><span class="pill">3 bathrooms</span><span class="pill">★ 4.92 (189 reviews)</span><span class="pill">Free cancellation</span>
+        </div>
+        <div class="huge">£3,221 <small style="font-size:14px;color:#000;text-shadow:none">/ week total</small></div>
+        <div>= <b>about £322 per person</b> split ten ways (Airbnb total incl. fees, checked 20 Dec 2026)</div>
+        <p><a class="btn hot" href="https://www.airbnb.co.uk/rooms/7359006?check_in=2027-02-20&check_out=2027-02-27&adults=10" target="_blank" rel="noopener">🔗 OPEN ON AIRBNB</a>
+        <button class="btn" id="randomroom">🎲 Assign rooms randomly</button></p>
+        <p style="font-size:11px">⚠ 9 beds for 10 people, so at least one couple shares (ask the host about a sofa bed). The pool will be cold in February; the jacuzzi is your friend. Ask whether heating and the fireplace are included.</p>
+      </div>
+      <div>
+        <b>Room allocation board 部屋割り</b> <small>(click a room to type names)</small>
+        <div class="rooms" id="rooms"></div>
+        <p style="margin:6px 0 0"><b>From the villa:</b></p>
+        <table>
+          <tr><td>🌊 Beach (Fondachello)</td><td>10 min</td></tr>
+          <tr><td>🏛 Taormina</td><td>25 min</td></tr>
+          <tr><td>🌋 Etna north (Piano Provenzana)</td><td>35 min</td></tr>
+          <tr><td>🌋 Etna south (Rifugio Sapienza)</td><td>55 min</td></tr>
+          <tr><td>✈ Catania airport</td><td>45 min</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="box org" id="cars"><h2>🚗 CAR HIRE レンタカー</h2>
+  <div class="in">
+    <p><b>Plan: big-name firm (Hertz, Avis, Europcar, Sixt, Enterprise) with a desk in the terminal.</b> Cheaper local brokers look like £5/week but hold €1,000–2,000 on your card.</p>
+    <table>
+      <tr><th>Option for 10</th><th>Week total</th><th>Per person</th></tr>
+      <tr><td>3 × 5-seaters (Seat Ibiza / Peugeot 208 class)</td><td>£430–550</td><td><b>£45–55</b></td></tr>
+      <tr><td>1 × 9-seat van + 1 × 5-seater</td><td>~£550</td><td><b>~£55</b></td></tr>
+    </table>
+    <ul style="margin:4px 0;padding-left:18px">
+      <li>Pick up Sat 20 Feb ~19:00 at Catania airport; return Sat 27 Feb by noon.</li>
+      <li>Deposit: e.g. Hertz Italy holds a tank of fuel plus €700 unless you buy their Super Cover.</li>
+      <li>Each main driver needs a <b>credit</b> card in their own name. Choose "full to full" fuel.</li>
+      <li>Don't put 9 people in the van: with that many seats filled there's barely room for luggage.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="box" id="plan"><h2>🗺 ITINERARY 日程表 <span class="new">CLICK THE DAYS</span></h2>
+  <div class="in">
+    <div class="days" id="days"></div>
+    <div class="dayview" id="dayview"></div>
+    <p style="font-size:11px">🔁 Keep the summit day flexible: swap it with whichever day has the clearest forecast.</p>
+  </div>
+</section>
+
+<section class="box pnk" id="birds"><h2>🦩 BIRD CHECKLIST 野鳥図鑑 <span class="new">GOTTA SEE 'EM ALL</span></h2>
+  <div class="in">
+    <p>Late Feb = wintering waterbirds + raptors + the first spring migrants. Best spots: <b>Oasi del Simeto</b> (just south of Catania, which regularly holds 20,000+ waterbirds) and <b>Vendicari</b>. Click a bird for details; mark it <b>SEEN</b> when you spot it.</p>
+    <div class="meter"><i id="seenbar"></i><b id="seentext">0 / 0 seen</b></div>
+    <div class="filters" id="filters">
+      <span>Filter:</span>
+      <button class="btn on" data-f="all">ALL</button>
+      <button class="btn" data-f="wet">💧 Wetland</button>
+      <button class="btn" data-f="etna">🌋 Etna</button>
+      <button class="btn" data-f="every">🌿 Everywhere</button>
+      <button class="btn" data-f="raptor">🦅 Raptors</button>
+      <button class="btn pk" id="shuffle">🔀 Shuffle</button>
+    </div>
+    <div class="birdgrid" id="birdgrid"></div>
+    <p style="font-size:10.5px;margin-top:6px">Chance key: <span class="c-vl" style="padding:0 3px">VERY LIKELY</span> <span class="c-g" style="padding:0 3px">GOOD</span> <span class="c-p" style="padding:0 3px">POSSIBLE</span> <span class="c-h" style="padding:0 3px">HARD</span> <span class="c-u" style="padding:0 3px">UNLIKELY</span> · Oasi del Simeto: usually 09:00–17:00, guided visits on +39 349 7702377.</p>
+  </div>
+</section>
+
+<section class="box org" id="food"><h2>🍝 FOOD HIT LIST 食べ物リスト <span class="new">TICK THEM OFF</span></h2>
+  <div class="in">
+    <p>Blood-orange and wild-fennel season. Most of eastern Sicily's classics are vegetarian already. <span id="foodcount" class="stamp">0 eaten</span></p>
+    <div class="food" id="foodlist"></div>
+    <p style="font-size:11px">🍷 Book winery visits and the cooking class ahead: lots of places are appointment-only in winter. Catania's Pescheria and Fera o Luni markets run Mon–Sat.</p>
+  </div>
+</section>
+
+<section class="box cy" id="money"><h2>💷 MONEY 予算計算機</h2>
+  <div class="in calc">
+    <table>
+      <tr><th>Item</th><th>Group total</th><th>Per person</th></tr>
+      <tr><td>✈ Flights (easyJet, cabin bag)</td><td>£620</td><td>£62</td></tr>
+      <tr><td>🏡 Bellavista Etna, 7 nights</td><td>£3,221</td><td>£322</td></tr>
+      <tr><td>🚗 Cars (big-name firm)</td><td>~£500</td><td>~£50</td></tr>
+      <tr><th>Total before food, fuel, activities</th><th>~£4,340</th><th>≈ £434</th></tr>
+    </table>
+    <p style="margin:6px 0 2px"><b>What if people drop out? 人数シミュレーター</b></p>
+    People: <input type="number" id="ppl" value="10" min="2" max="12"> · Bags? <label><input type="checkbox" id="bags"> add hold bags (~£40 pp)</label>
+    <div>Per person: <output id="pp">£434</output></div>
+    <div class="meter" style="margin-top:4px"><i id="budgetbar"></i><b id="budgettext"></b></div>
+    <small>Bar = share of the original £700 budget.</small>
+  </div>
+</section>
+
+<section class="box" id="faq"><h2>❓ PRACTICAL STUFF よくある質問</h2>
+  <div class="in faq">
+    <details><summary>Do we need an International Driving Permit?</summary><p>With a UK photocard licence you shouldn't for Italy, but every driver should check GOV.UK's Italy page before going.</p></details>
+    <details><summary>What is a ZTL and why should I fear it?</summary><p>Limited traffic zones in old town centres (Catania, Taormina, Ortigia). Cameras fine hire cars automatically, months later. Park outside and walk in.</p></details>
+    <details><summary>Can we climb to the summit craters?</summary><p>Only with an authorised guide above about 2,900 m. From Rifugio Sapienza, take the cable car and 4x4, then walk. Bring snowshoes if needed and expect wind, cold and changing rules if Etna is active.</p></details>
+    <details><summary>Is it warm?</summary><p>Mild: about 15°C on the coast, colder at the villa at night, freezing on the summit. It's not beach weather, but it's great for walking.</p></details>
+    <details><summary>Insurance?</summary><p>Everyone gets travel insurance. Drivers can buy a standalone car-hire excess policy before going (about £40–60 for a year). It refunds you if something happens, but it doesn't reduce the deposit hold.</p></details>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= RIGHT ================= -->
+<aside>
+  <div class="box red"><h3>COUNTDOWN カウントダウン</h3>
+    <div class="in" style="text-align:center"><div class="huge" id="cdbig">…</div><div>days until wheels-up 🛫</div></div>
+  </div>
+
+  <div class="box ylw"><h3>RANKING 人気ランキング</h3>
+    <div class="in">
+      <ol style="margin:0;padding-left:20px">
+        <li><b>Granita + brioche</b> 🍧</li>
+        <li>Standing on a volcano 🌋</li>
+        <li>Flamingos 🦩</li>
+        <li>The jacuzzi 🛁</li>
+        <li>Pistachio everything 💚</li>
+        <li>Rock partridge (if real) 🐦</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="box grn"><h3>MAP 地図</h3>
+    <div class="in">
+      <svg viewBox="0 0 220 180" width="100%" role="img" aria-label="Sketch map of east Sicily">
+        <rect width="220" height="180" fill="#bfe9ff"/>
+        <path d="M10 40 Q60 10 130 20 L175 15 Q190 30 180 60 L170 110 Q160 150 120 170 L60 165 Q20 140 15 100 Z" fill="#ffe7a8" stroke="#000" stroke-width="2"/>
+        <polygon points="120,55 140,90 100,90" fill="#7a3b1f" stroke="#000"/><text x="104" y="102" font-size="9" font-weight="bold">ETNA</text>
+        <g class="pin" style="cursor:pointer" data-t="🏡 Bellavista Etna, Mascali: home base"><circle cx="152" cy="68" r="6" fill="#ff2e88" stroke="#000"/><text x="128" y="62" font-size="8">VILLA</text></g>
+        <g class="pin" style="cursor:pointer" data-t="🏛 Taormina: Greek theatre, Castelmola, Isola Bella"><circle cx="165" cy="45" r="5" fill="#7a1fff" stroke="#000"/><text x="168" y="44" font-size="8">Taormina</text></g>
+        <g class="pin" style="cursor:pointer" data-t="✈ Catania: airport, Pescheria, arancini"><circle cx="140" cy="108" r="5" fill="#0066ff" stroke="#000"/><text x="146" y="111" font-size="8">Catania</text></g>
+        <g class="pin" style="cursor:pointer" data-t="🦩 Oasi del Simeto: wetland birding"><circle cx="138" cy="122" r="4" fill="#00cc66" stroke="#000"/><text x="88" y="126" font-size="8">Simeto</text></g>
+        <g class="pin" style="cursor:pointer" data-t="🏛 Ortigia (Syracuse): evening stroll + dinner"><circle cx="150" cy="152" r="5" fill="#ff8a00" stroke="#000"/><text x="156" y="152" font-size="8">Ortigia</text></g>
+        <g class="pin" style="cursor:pointer" data-t="🦩 Vendicari: flamingos + coastal walk"><circle cx="138" cy="165" r="4" fill="#00cc66" stroke="#000"/><text x="96" y="172" font-size="8">Vendicari</text></g>
+      </svg>
+      <div id="pininfo" style="font-weight:bold;min-height:28px;background:#fff;border:1px dashed #000;padding:2px">👆 Click a pin!</div>
+    </div>
+  </div>
+
+  <div class="box"><h3>GUESTBOOK ゲストブック</h3>
+    <div class="in">
+      <div id="gb" style="max-height:140px;overflow:auto;font-size:11px"></div>
+      <input id="gbname" placeholder="name" style="width:30%"> <input id="gbmsg" placeholder="say hi" style="width:52%"> <button class="btn" id="gbgo">✍</button>
+      <br><small>(Only saved in your own browser. It's 2003 again.)</small>
+    </div>
+  </div>
+
+  <div class="box pnk"><h3>SECRET 秘密</h3>
+    <div class="in">Type <span class="kbd">e</span><span class="kbd">t</span><span class="kbd">n</span><span class="kbd">a</span> anywhere on the page. 🌋</div>
+  </div>
+</aside>
+</div>
+
+<footer>
+  <div class="marq"><span>🦩🦩🦩 Thank you for visiting!! ありがとうございました!! Grazie mille!! 🦩🦩🦩 Prices checked 20 Dec 2026 and will move 🦩🦩🦩</span></div>
+  Bird photos from <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a> via Wikipedia, by their respective photographers under free licences; click a bird for its file page. Made for a group trip, Feb 2027. Best viewed at 800×600 in Netscape Navigator.
+</footer>
+</div>
+
+<div class="modal" id="modal"><div class="card"><img id="mimg" alt=""><div class="body">
+  <h4 id="mname"></h4><div id="mlatin" style="font-style:italic;color:#666"></div>
+  <p id="mwhere"></p><p id="mnote"></p>
+  <button class="btn hot" id="mseen">✅ I SAW IT!</button> <a class="btn" id="mlink" target="_blank" rel="noopener">📷 Photo credit</a> <button class="btn" id="mclose">✖ Close</button>
+</div></div></div>
+
+<script>
+const store={get(k,d){try{const v=localStorage.getItem('sicily27:'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('sicily27:'+k,JSON.stringify(v))}catch(e){}}};
+const T='https://thumb.wikimedia.org/wikipedia/commons/thumb/';
+const img=p=>{const f=p.split('/')[2];return T+p+'/500px-'+f};
+const filep=p=>'https://commons.wikimedia.org/wiki/File:'+p.split('/')[2];
+// [name, latin, image path, where, chance, tags, note]
+const BIRDS=[
+["Greater flamingo","Phoenicopterus roseus","8/81/010_Greater_flamingos_male_and_female_in_the_Camargue_during_mating_season_Photo_by_Giles_Laurent.jpg","Vendicari, Simeto mouth","g","wet","The headline act. Pink, ridiculous and usually in the Vendicari lagoons."],
+["Little egret","Egretta garzetta","f/f1/Little_egret_%28Egretta_garzetta%29_Photograph_by_Shantanu_Kuveskar.jpg","Simeto, Vendicari, any coastal wetland","vl","wet","Small white heron with yellow feet. 50–200 winter around the Simeto."],
+["Grey heron","Ardea cinerea","a/a9/Il_pescatore_solitario.jpg","Wetlands everywhere","vl","wet","Stands very still, looking disappointed in you."],
+["Great cormorant","Phalacrocorax carbo","c/c3/2021-05-05_Phalacrocorax_carbo_carbo%2C_Killingworth_Lake%2C_Northumberland_1-1.jpg","Coast and lagoons","vl","wet","Wings held out to dry like a tiny vampire."],
+["Western marsh harrier","Circus aeruginosus","b/bf/M%C3%A4nnliche_Rohrweihe_im_Flug_04.jpg","Oasi del Simeto (50–150 winter there)","vl","wet raptor","Low, tilting flight over the reedbeds. The Simeto's signature raptor."],
+["Mediterranean gull","Ichthyaetus melanocephalus","e/e7/Larus_melanocephalus_aka_Mediterranean_Gull_rare_guest_in_Sweden2.jpg","Simeto mouth, coast","vl","wet","Like a black-headed gull, but with pure white wingtips and a smarter outfit."],
+["Sandwich tern","Thalasseus sandvicensis","3/3e/2021-07-10_Thalasseus_sandvicensis%2C_St_Marys_Island%2C_Northumberland_01.jpg","Simeto mouth, coast","vl","wet","Shaggy black crest, yellow-tipped bill. Winters on this coast."],
+["Eurasian curlew","Numenius arquata","2/2c/Eurasian_Curlew.jpg","Simeto mudflats and fields","g","wet","That enormous down-curved bill. 40–200 winter here."],
+["European golden plover","Pluvialis apricaria","f/fb/European_golden_plover_%28Pluvialis_apricaria%29_female_breeding_Keflavik.jpg","Fields on the Catania plain","g","wet","Flocks of hundreds wheel over the plain in winter."],
+["Black-winged stilt","Himantopus himantopus","1/16/Black-winged_stilt_%28Himantopus_himantopus%29_Pearaing.jpg","Simeto lagoons, salt pans","g","wet","Legs. So many legs. Pink ones."],
+["Western swamphen","Porphyrio porphyrio","6/6c/Purpurhuhn.jpg","Oasi del Simeto, Ponte Barca","p","wet","Purple, chunky, red bill. Reintroduced to the Simeto after going extinct in Sicily."],
+["Ferruginous duck","Aythya nyroca","2/2f/Aythya_nyroca_at_Martin_Mere.jpg","Simeto lagoons","p","wet","Rare, rusty-brown diving duck. The Simeto is its only regular Sicilian breeding site."],
+["Slender-billed gull","Chroicocephalus genei","7/7b/Slender-billed_gull_%28Chroicocephalus_genei%29_Bahrain.jpg","Vendicari, salt pans near Syracuse","p","wet","Long-necked, pink-flushed Mediterranean speciality."],
+["Eurasian spoonbill","Platalea leucorodia","8/8c/Eurasian_Spoonbill-2.jpg","Vendicari, salt pans","p","wet","Sweeps its spoon-shaped bill side to side through the water."],
+["White stork","Ciconia ciconia","1/13/White_stork_%28Ciconia_ciconia%29_Bia%C5%82owieza.jpg","Simeto plain","p","wet","A few winter here; more arrive from Africa as February ends."],
+["Booted eagle","Hieraaetus pennatus","4/49/Booted_eagle_%28India%2C_2012%29.jpg","Etna slopes, open country","p","etna raptor","Small eagle that now often winters around Etna."],
+["Red kite","Milvus milvus","4/4b/Milvus_milvus_R%28ThKraft%29.jpg","Etna slopes, inland","p","etna raptor","Forked tail, effortless gliding. Feels like home."],
+["Lanner falcon","Falco biarmicus","f/f9/Falco_biarmicus02.png","Inland cliffs","u","raptor","Sicily has Europe's biggest lanner population, but you'll want a guide."],
+["Bonelli's eagle","Aquila fasciata","7/7f/Bonelli%27s_Eagle_-_Montsonis_-_Spain_S4E8373_%2824849913309%29.jpg","Remote inland cliffs","u","raptor","15–20 pairs on the whole island. Birders' most-wanted."],
+["Sicilian rock partridge","Alectoris graeca whitakeri","5/52/Steinhuhn_Alectoris_graeca.jpg","Etna lava fields, e.g. near Castiglione","h","etna","Endemic to Sicily and near threatened. Go out early and listen for the call. (Photo shows the mainland species.)"],
+["Red crossbill","Loxia curvirostra","4/49/Red_Crossbills_%28Male%29.jpg","Etna's pine and birch woods","p","etna","Crossed bill for prising open pine cones. Look up on the Monti Sartorius walk."],
+["Blue rock thrush","Monticola solitarius","4/4d/Monticola_solitarius%2C_Spain_1.jpg","Rocky walls, Taormina, Castelmola","vl","every","Moody blue bird on old walls and cliffs."],
+["Sardinian warbler","Curruca melanocephala","e/e1/Sardinian_Warbler.jpg","Scrub everywhere","vl","every","Black cap, red eye ring, scolding rattle from every bush."],
+["Cetti's warbler","Cettia cetti","7/73/37-090505-cettis-warbler-at-Kalloni-east-river.jpg","Reedy ditches","vl","every wet","You'll hear its explosive song far more often than you'll see it."],
+["European stonechat","Saxicola rubicola","d/d7/Stonechat_%28Saxicola_rubicola%29_male%2C_Beaulieu%2C_Hampshire.jpg","Fields, fences, coastal paths","vl","every","Perches on top of things and goes 'tchak' like two stones knocking."],
+["Zitting cisticola","Cisticola juncidis","3/31/Zitting_cisticola_2024_04_19_%28cropped%29.jpg","Grassy fields, coast","vl","every","Tiny bird, bouncing flight, says 'zit… zit… zit'."],
+["Eurasian hoopoe","Upupa epops","6/62/Israel._Eurasian_Hoopoe_%286497645007%29.jpg","Farmland, olive groves","p","every","Bonus: the first spring migrants can turn up in late February. Crest goes FWOOMP."]
+];
+const CH={vl:["VERY LIKELY","c-vl"],g:["GOOD","c-g"],p:["POSSIBLE","c-p"],h:["HARD","c-h"],u:["UNLIKELY","c-u"]};
+let seen=new Set(store.get('seen',[]));let filter='all';let order=BIRDS.map((_,i)=>i);
+function renderBirds(){const g=document.getElementById('birdgrid');g.innerHTML='';
+ order.forEach(i=>{const b=BIRDS[i];if(filter!=='all'&&!b[5].split(' ').includes(filter))return;
+  const d=document.createElement('div');d.className='bird'+(seen.has(i)?' seen':'');d.title=b[0];
+  d.innerHTML=`<img loading="lazy" src="${img(b[2])}" alt="${b[0]}"><span class="chance ${CH[b[4]][1]}">${CH[b[4]][0]}</span><span class="lbl">${b[0]}</span>`;
+  d.onclick=()=>openBird(i);g.appendChild(d)});
+ const n=seen.size;document.getElementById('seentext').textContent=`${n} / ${BIRDS.length} seen`+(n===BIRDS.length?' 🏆 LEGEND':'');
+ document.getElementById('seenbar').style.width=(100*n/BIRDS.length)+'%';}
+let cur=null;
+function openBird(i){cur=i;const b=BIRDS[i];
+ document.getElementById('mimg').src=img(b[2]);document.getElementById('mimg').alt=b[0];
+ document.getElementById('mname').textContent=b[0];document.getElementById('mlatin').textContent=b[1];
+ document.getElementById('mwhere').innerHTML='<b>📍 Where:</b> '+b[3]+' · <b>Chance:</b> '+CH[b[4]][0];
+ document.getElementById('mnote').textContent=b[6];document.getElementById('mlink').href=filep(b[2]);
+ document.getElementById('mseen').textContent=seen.has(i)?'↩ Un-see it':'✅ I SAW IT!';
+ document.getElementById('modal').classList.add('on');}
+document.getElementById('mclose').onclick=()=>document.getElementById('modal').classList.remove('on');
+document.getElementById('modal').onclick=e=>{if(e.target.id==='modal')e.target.classList.remove('on')};
+document.getElementById('mseen').onclick=()=>{if(seen.has(cur))seen.delete(cur);else{seen.add(cur);flyBird('🦩')}store.set('seen',[...seen]);renderBirds();document.getElementById('modal').classList.remove('on')};
+document.querySelectorAll('#filters [data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll('#filters [data-f]').forEach(x=>x.classList.toggle('on',x===b));renderBirds()});
+document.getElementById('shuffle').onclick=()=>{order.sort(()=>Math.random()-.5);renderBirds()};
+renderBirds();
+// today's bird
+(function(){const i=Math.floor(Date.now()/864e5)%BIRDS.length;const b=BIRDS[i];const el=document.getElementById('todaybird');
+ el.innerHTML=`<img src="${img(b[2])}" alt="${b[0]}" style="width:100%;aspect-ratio:1/1;object-fit:cover;border:3px solid #000"><b>${b[0]}</b><br><small>${b[3]}</small>`;el.onclick=()=>openBird(i)})();
+
+// itinerary
+const DAYS=[
+["Sat 20","Arrive!","Land 18:45, collect the cars, 45 min drive to the villa. Simple dinner nearby, then first jacuzzi.",["Pick up cars in the terminal","Supermarket stop for breakfast supplies","Pick bedrooms (see the allocation board)"],"🛬"],
+["Sun 21","Alcantara + wine","Basalt-column gorge walk, then a long winery lunch in Castiglione di Sicilia.",["Alcantara gorge (20–30 min)","Etna wine tasting: Nerello Mascalese","Dawn option: listen for rock partridges on the lava fields near Castiglione"],"🍷"],
+["Mon 22","ETNA SUMMIT","From Rifugio Sapienza: cable car + 4x4 to about 2,900 m, guided walk to the summit craters (snowshoes if needed). Silvestri craters on the way down.",["Book a guide in advance","Warm layers, gloves, hat, sunglasses","Move this day to the clearest forecast"],"🌋"],
+["Tue 23","Catania + Simeto","Pescheria fish market and street food, the Benedictine monastery and Via Etnea. Afternoon at the Oasi del Simeto wetland.",["Arancini and cipollina from a tavola calda","Marsh harriers, egrets, flamingos","Watch out for the ZTL: park outside the centre"],"🦩"],
+["Wed 24","Vendicari + Ortigia","Big day south (1h45). Flamingos and the coastal walk to Calamosche beach, then an evening stroll and dinner in Ortigia.",["Binoculars!!","Salt pans: spoonbills, slender-billed gulls","Dinner in Ortigia"],"🏛"],
+["Thu 25","Taormina","The old mule path up to Castelmola, the Greek theatre, then down to Isola Bella. Granita and brioche are compulsory.",["Almond wine in Castelmola","Blue rock thrushes on the walls","Only 25 min from the villa"],"🍧"],
+["Fri 26","North Etna walk","The Monti Sartorius loop through birch woods and small craters, from Rifugio Citelli or Piano Provenzana. Evening cooking class or a big farewell dinner.",["Look for red crossbills","Book the cooking class ahead","Last jacuzzi"],"🥾"],
+["Sat 27","Home","Pack, one last market or bakery stop, drop the cars, fly home.",["Return cars full to full","Stock up on pistachio cream","Confirm the return flight time"],"🛫"]];
+const daysEl=document.getElementById('days');
+function showDay(i){[...daysEl.children].forEach((b,j)=>b.classList.toggle('on',i===j));const d=DAYS[i];
+ document.getElementById('dayview').innerHTML=`<span class="when stamp">${d[0]} FEB</span><h4>${d[4]} Day ${i+1}: ${d[1]}</h4><p>${d[2]}</p><ul>${d[3].map(x=>'<li>'+x+'</li>').join('')}</ul>`;}
+DAYS.forEach((d,i)=>{const b=document.createElement('button');b.innerHTML=d[4]+' '+d[0]+'<small>'+d[1]+'</small>';b.onclick=()=>showDay(i);daysEl.appendChild(b)});
+showDay(0);
+
+// food
+const FOOD=[["Arancini","Catania's are cone-shaped. Try alla Norma and pistachio."],["Cipollina","Onion and tomato puff pastry."],["Scacciata","Stuffed Etna flatbread."],["Panelle","Chickpea fritters."],["Pasta alla Norma","Aubergine, tomato and salted ricotta. Born in Catania."],["Pistachio pesto pasta","Pistachios from Bronte, on Etna's west side."],["Pasta con le sarde","Sardines and wild fennel."],["Caponata","Sweet-and-sour aubergine."],["Parmigiana","Layered aubergine bake."],["Fennel + blood-orange salad","Peak season!"],["Granita + brioche","Almond, pistachio or mulberry. For BREAKFAST."],["Cannoli","Filled to order, or it doesn't count."],["Cassata","Green marzipan, candied fruit, chaos."],["Almond biscuits","From Castelmola."],["Fresh ricotta","Still warm if you're lucky."],["Etna Rosso","Nerello Mascalese grapes."],["Etna Bianco","Carricante grapes."],["Almond wine","Castelmola's speciality."],["Amaro","After dinner, as tradition demands."]];
+let eaten=new Set(store.get('eaten',[]));
+const fl=document.getElementById('foodlist');
+function renderFood(){fl.innerHTML='';FOOD.forEach((f,i)=>{const l=document.createElement('label');l.className=eaten.has(i)?'done':'';
+ l.innerHTML=`<input type="checkbox" ${eaten.has(i)?'checked':''}><b>${f[0]}</b>${f[1]}`;
+ l.querySelector('input').onchange=e=>{e.target.checked?eaten.add(i):eaten.delete(i);store.set('eaten',[...eaten]);renderFood();if(e.target.checked)flyBird('🍝')};fl.appendChild(l)});
+ document.getElementById('foodcount').textContent=eaten.size+' / '+FOOD.length+' eaten';}
+renderFood();
+
+// rooms
+const ROOMS=["Room 1 (double)","Room 2 (double)","Room 3 (double)","Room 4 (double)","Room 5 (twin?)","Room 6 (single?)"];
+let rooms=store.get('rooms',ROOMS.map(()=>''));
+const re=document.getElementById('rooms');
+function renderRooms(){re.innerHTML='';ROOMS.forEach((r,i)=>{const d=document.createElement('div');d.className=rooms[i]?'full':'';
+ d.innerHTML=`<b>${r}</b><br>${rooms[i]||'— empty —'}`;d.onclick=()=>{const v=prompt('Who is in '+r+'?',rooms[i]);if(v!==null){rooms[i]=v.trim();store.set('rooms',rooms);renderRooms()}};re.appendChild(d)})}
+renderRooms();
+document.getElementById('randomroom').onclick=()=>{const names=rooms.join(',').split(/[,&+]/).map(s=>s.trim()).filter(Boolean);
+ if(names.length<2){alertish('Type some names into the rooms first!');return}names.sort(()=>Math.random()-.5);
+ const out=ROOMS.map(()=>[]);names.forEach((n,i)=>out[i%ROOMS.length].push(n));rooms=out.map(a=>a.join(' & '));store.set('rooms',rooms);renderRooms();flyBird('🎲')};
+function alertish(t){const p=document.getElementById('pininfo');p.textContent=t;p.scrollIntoView({behavior:'smooth',block:'center'})}
+
+// packing
+const PACK=["Passport","Driving licence","Credit card (drivers)","Binoculars","Hiking boots","Waterproof","Warm hat + gloves","Swimsuit (jacuzzi)","Plug adaptor","Stretchy trousers (food)"];
+let packed=new Set(store.get('packed',[]));const pk=document.getElementById('packing');
+function renderPack(){pk.innerHTML=PACK.map((p,i)=>`<label style="display:block;cursor:pointer"><input type="checkbox" data-i="${i}" ${packed.has(i)?'checked':''}> ${packed.has(i)?'<s>'+p+'</s>':p}</label>`).join('');
+ pk.querySelectorAll('input').forEach(c=>c.onchange=()=>{const i=+c.dataset.i;c.checked?packed.add(i):packed.delete(i);store.set('packed',[...packed]);renderPack()})}
+renderPack();
+
+// poll
+const POLL=["🌋 The volcano","🦩 The birds","🍝 The food","🛁 The jacuzzi"];let votes=store.get('votes',[3,2,4,1]);let voted=store.get('voted',false);
+function renderPoll(){const tot=votes.reduce((a,b)=>a+b,0);document.getElementById('poll').innerHTML=POLL.map((p,i)=>
+ `<div style="margin:3px 0"><button class="btn" data-i="${i}" ${voted?'disabled':''} style="width:100%;text-align:left">${p} <b style="float:right">${Math.round(100*votes[i]/tot)}%</b></button><div class="meter" style="height:6px"><i style="width:${100*votes[i]/tot}%"></i></div></div>`).join('');
+ document.querySelectorAll('#poll button').forEach(b=>b.onclick=()=>{votes[+b.dataset.i]++;voted=true;store.set('votes',votes);store.set('voted',true);renderPoll();flyBird('🗳')})}
+renderPoll();
+
+// money calc
+function calc(){const n=Math.max(2,Math.min(12,+document.getElementById('ppl').value||10));const bags=document.getElementById('bags').checked?40:0;
+ const pp=Math.round(62+bags+3221/n+500/n);document.getElementById('pp').textContent='£'+pp;
+ const pct=Math.min(100,100*pp/700);document.getElementById('budgetbar').style.width=pct+'%';document.getElementById('budgettext').textContent=Math.round(pct)+'% of £700'+(pp>700?' ⚠ OVER':'')}
+document.getElementById('ppl').oninput=calc;document.getElementById('bags').onchange=calc;calc();
+
+// countdown + hits
+function tickCd(){const t=new Date('2027-02-20T14:35:00Z')-new Date();const el=document.getElementById('cd');const big=document.getElementById('cdbig');
+ if(t<=0){el.textContent='WE ARE IN SICILY';big.textContent='NOW!!';return}
+ const d=Math.floor(t/864e5),h=Math.floor(t/36e5)%24,m=Math.floor(t/6e4)%60,s=Math.floor(t/1e3)%60;
+ el.textContent=`${d}d ${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;big.textContent=d}
+tickCd();setInterval(tickCd,1000);
+(function(){let h=store.get('hits',Math.floor(Math.random()*9000)+1000)+1;store.set('hits',h);document.getElementById('hits').textContent=String(h).padStart(6,'0')})();
+const MOODS=["probably fine","smoking a bit","grumbling","majestic","doing volcano things","asleep (allegedly)"];
+document.getElementById('etna').onclick=e=>{e.target.textContent=MOODS[Math.floor(Math.random()*MOODS.length)]};document.getElementById('etna').style.cursor='pointer';
+
+// map pins
+document.querySelectorAll('.pin').forEach(p=>p.onclick=()=>{document.getElementById('pininfo').textContent=p.dataset.t});
+
+// guestbook
+let gb=store.get('gb',[["Etna","🌋 rumble rumble welcome"],["A flamingo","stand on one leg w/ me"]]);
+function renderGb(){document.getElementById('gb').innerHTML=gb.map(([n,m])=>`<div style="border-bottom:1px dotted #aaa;padding:2px 0"><b style="color:#ff2e88">${n.replace(/</g,'&lt;')}</b>: ${m.replace(/</g,'&lt;')}</div>`).join('')}
+document.getElementById('gbgo').onclick=()=>{const n=document.getElementById('gbname').value.trim()||'anon',m=document.getElementById('gbmsg').value.trim();if(!m)return;gb.push([n,m]);store.set('gb',gb);document.getElementById('gbmsg').value='';renderGb();flyBird('✍')};
+renderGb();
+
+// fun
+function flyBird(e){const s=document.createElement('div');s.className='floatbird';s.textContent=e;s.style.top=(10+Math.random()*70)+'vh';document.body.appendChild(s);setTimeout(()=>s.remove(),6200)}
+document.getElementById('burst').onclick=()=>{for(let i=0;i<8;i++)setTimeout(()=>flyBird('🦩'),i*180)};
+let buf='';document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;buf=(buf+e.key.toLowerCase()).slice(-4);
+ if(buf==='etna'){document.body.style.animation='shake .5s 6';for(let i=0;i<14;i++)setTimeout(()=>flyBird(['🌋','🔥','🪨','💨'][i%4]),i*120)}});
+const st=document.createElement('style');st.textContent='@keyframes shake{0%,100%{transform:translate(0)}25%{transform:translate(-6px,3px)}50%{transform:translate(5px,-4px)}75%{transform:translate(-3px,-2px)}}';document.head.appendChild(st);
+</script>
+</body>
+</html>
