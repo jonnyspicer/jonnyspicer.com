@@ -136,6 +136,9 @@ footer a{color:var(--cyan)}
 .cols2{columns:2;column-gap:10px}
 @media(max-width:600px){.cols2{columns:1}}
 .kbd{border:1px solid #000;border-bottom-width:3px;padding:0 3px;font-family:monospace;background:#fff}
+.bgm{font-family:inherit;font-weight:900;font-size:11px;cursor:pointer;border:2px outset #fff;background:var(--pink);color:#fff;padding:1px 8px}
+.bgm.on{background:var(--lime);color:#000;animation:blink .5s steps(2) infinite}
+.bgmfloat{position:fixed;right:10px;bottom:10px;z-index:45;font-size:14px;padding:8px 12px;border:3px outset #fff;box-shadow:3px 3px 0 #000}
 </style>
 </head>
 <body>
@@ -146,6 +149,7 @@ footer a{color:var(--cyan)}
   <span>|</span><span>👥 10 travellers</span>
   <span>|</span><span>🌋 Etna status: <b id="etna">probably fine</b></span>
   <span>|</span><span>visitor no. <span class="counter" id="hits">000000</span></span>
+  <span>|</span><button class="bgm" id="bgm" title="Play background music">♪ BGM: OFF</button>
 </div>
 
 <div class="wrap">
@@ -537,6 +541,33 @@ let gb=store.get('gb',[["Etna","🌋 rumble rumble welcome"],["A flamingo","stan
 function renderGb(){document.getElementById('gb').innerHTML=gb.map(([n,m])=>`<div style="border-bottom:1px dotted #aaa;padding:2px 0"><b style="color:#ff2e88">${n.replace(/</g,'&lt;')}</b>: ${m.replace(/</g,'&lt;')}</div>`).join('')}
 document.getElementById('gbgo').onclick=()=>{const n=document.getElementById('gbname').value.trim()||'anon',m=document.getElementById('gbmsg').value.trim();if(!m)return;gb.push([n,m]);store.set('gb',gb);document.getElementById('gbmsg').value='';renderGb();flyBird('✍')};
 renderGb();
+
+// ===== BGM: an original chiptune tarantella, synthesised live with Web Audio =====
+const BGM=(function(){
+ const MEL=[76,76,76,77,76,74, 72,74,76,69,0,69, 74,74,74,76,74,72, 71,72,74,68,0,68,
+            69,72,76,81,79,77, 76,77,76,74,72,71, 72,71,69,71,72,74, 76,0,68,69,0,0];
+ const Am=[57,60,64],Dm=[57,62,65],E=[56,59,64],F=[57,60,65];
+ const HALF=[[45,Am],[45,Am],[45,Am],[52,E],[50,Dm],[50,Dm],[52,E],[52,E],[45,Am],[45,Am],[53,F],[50,Dm],[45,Am],[52,E],[52,E],[45,Am]];
+ const STEP=0.135;let ctx=null,master=null,noise=null,timer=null,next=0,i=0,on=false;
+ const hz=n=>440*Math.pow(2,(n-69)/12);
+ function tone(n,t,dur,type,vol){const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=hz(n);
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g).connect(master);o.start(t);o.stop(t+dur+.02)}
+ function tamb(t,vol){const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=noise;f.type='highpass';f.frequency.value=7000;
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.0001,t+.06);s.connect(f).connect(g).connect(master);s.start(t);s.stop(t+.07)}
+ function sched(){while(next<ctx.currentTime+0.25){const k=i%MEL.length,pos=k%3,half=HALF[Math.floor(k/3)%HALF.length];
+   if(MEL[k])tone(MEL[k],next,STEP*0.9,'square',0.09);
+   if(pos===0)tone(half[0],next,STEP*2.6,'triangle',0.32);
+   else half[1].forEach(n=>tone(n,next,STEP*0.5,'square',0.025));
+   tamb(next,pos===0?0.12:0.05);next+=STEP;i++}}
+ function start(){if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;ctx=new C();master=ctx.createGain();master.gain.value=0.5;master.connect(ctx.destination);
+   noise=ctx.createBuffer(1,ctx.sampleRate*0.1,ctx.sampleRate);const d=noise.getChannelData(0);for(let j=0;j<d.length;j++)d[j]=Math.random()*2-1}
+  ctx.resume();next=ctx.currentTime+0.05;i=0;timer=setInterval(sched,50);on=true;return true}
+ function stop(){clearInterval(timer);timer=null;on=false;if(ctx)ctx.suspend()}
+ return{toggle(){if(on){stop();return false}return start()}};
+})();
+const bgmBtns=[document.getElementById('bgm')];
+(function(){const f=document.createElement('button');f.className='bgm bgmfloat';f.title='Play background music';f.textContent='♪ BGM: OFF';document.body.appendChild(f);bgmBtns.push(f)})();
+bgmBtns.forEach(b=>b.onclick=()=>{const on=BGM.toggle();bgmBtns.forEach(x=>{x.textContent=on?'♪ BGM: ON ♪':'♪ BGM: OFF';x.classList.toggle('on',on)});if(on)flyBird('🎵')});
 
 // fun
 function flyBird(e){const s=document.createElement('div');s.className='floatbird';s.textContent=e;s.style.top=(10+Math.random()*70)+'vh';document.body.appendChild(s);setTimeout(()=>s.remove(),6200)}
