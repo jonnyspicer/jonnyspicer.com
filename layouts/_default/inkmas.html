@@ -1,0 +1,32 @@
+{{ define "main" }}
+    <h1 class="big-title">{{ .Title }}</h1>
+    {{ .Content }}
+
+    <h3>The posts</h3>
+    {{/* Every post tagged inkmas, oldest first. Modelled on egghaven.html. */}}
+    {{ $posts := slice }}
+    {{ with (index site.Taxonomies.tags "inkmas") }}{{ $posts = .Pages.ByDate }}{{ end }}
+
+    {{ if $posts }}
+    {{ $words := 0 }}
+    {{ range $posts }}{{ $words = add $words .WordCount }}{{ end }}
+    <p class="inkmas-totals"><em>{{ len $posts }} {{ cond (eq (len $posts) 1) "post" "posts" }}, {{ lang.FormatNumber 0 $words }} words</em></p>
+    <ul class="post-list inkmas-list">
+        {{ range $posts }}
+        {{/* Build the preview from the body, skipping any italic intro paragraph,
+             headings, figures and footnote markers. */}}
+        {{ $body := .Content | replaceRE `(?s)^\s*<p><em>.*?</em></p>` "" }}
+        {{ $body = $body | replaceRE `(?s)<h[1-6][^>]*>.*?</h[1-6]>` " " | replaceRE `(?s)<figure[^>]*>.*?</figure>` " " | replaceRE `(?s)<sup[^>]*>.*?</sup>` "" }}
+        {{ $body = $body | plainify | htmlUnescape | replaceRE `\s+` " " }}
+        {{ $body = trim $body " " }}
+        <li>
+            <h4><a href="{{ .RelPermalink }}">{{ .Title }}</a></h4>
+            <span>{{ .Date.Format "Mon 2 Jan" }} · {{ lang.FormatNumber 0 .WordCount }} words</span>
+            {{ with $body }}<div class="summary-block">{{ . | truncate 200 }}</div>{{ end }}
+        </li>
+        {{ end }}
+    </ul>
+    {{ else }}
+    <p><em>The first post is on its way.</em></p>
+    {{ end }}
+{{ end }}
